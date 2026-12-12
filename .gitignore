@@ -1,0 +1,7 @@
+# 打包檔
+*.zip
+
+# 本機規劃筆記（不上傳）
+task_plan.md
+progress.md
+findings.md
