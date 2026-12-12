@@ -1,0 +1,10 @@
+/* 宣告式隱藏：安全隱藏黑名單卡片與 Shorts，絕不破壞 DOM 樹結構 */
+[data-filter-state="HIDE"] {
+  display: none !important;
+}
+
+/* 隱藏首頁與搜尋頁的整排 Shorts 容器 */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts] {
+  display: none !important;
+}

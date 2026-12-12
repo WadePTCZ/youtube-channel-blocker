@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 14px;
+      background: #fdfdfd;
+      color: #1a1a1a;
+    }
+    h3 { margin: 0 0 10px 0; font-size: 15px; font-weight: 600; }
+    .box {
+      background: #f1f3f4;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    #channelInfo { font-weight: 500; margin-bottom: 8px; word-break: break-all; }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+    .btn-block { background: #d93025; color: white; }
+    .btn-block:hover { background: #c5221f; }
+    .btn-unblock { background: #5f6368; color: white; }
+    .btn-save { background: #1a73e8; color: white; margin-top: 10px; }
+    .btn-save:hover { background: #1557b0; }
+    input[type="number"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+    }
+    textarea {
+      height: 95px;
+      font-family: monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .hint { font-size: 11px; color: #5f6368; margin-top: 4px; }
+    #status { font-size: 12px; color: #188038; margin-top: 6px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h3>當前頻道</h3>
+  <div class="box">
+    <div id="channelInfo">偵測中...</div>
+    <button id="blockCurrentBtn" class="btn-block" style="display: none;">🚫 一鍵封鎖此頻道</button>
+  </div>
+
+  <h3>觀看次數門檻過濾</h3>
+  <div class="box">
+    <label style="font-size: 12px; display: block; margin-bottom: 5px;">最低觀看次數（低於此數值自動隱藏）：</label>
+    <input type="number" id="minViews" placeholder="例如：10000（留空或 0 表示不限制）">
+    <div class="hint">適用於首頁與觀看頁右側推薦欄。</div>
+  </div>
+
+  <h3>封鎖黑名單</h3>
+  <textarea id="blacklist" placeholder="一行一個：Channel ID (UC...)、@Handle、頻道網址或頻道名稱"></textarea>
+  <div class="hint">新加入的 @Handle 儲存時會自動補上 24 碼 ID 與頻道名稱；沒有 @ 的文字視為頻道名稱（需完全相符）。</div>
+  <button id="saveBtn" class="btn-save">儲存設定</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
